@@ -26,7 +26,7 @@ class ExtendedModuleFinder implements FinderInterface
 
     protected const string API_TAG_PATTERN = '/@api\b/';
 
-    protected const string PLUGIN_WIRING_METHOD_PATTERN = '/^add\w*Plugins?$/';
+    protected const string FACADE_METHOD_PATTERN = '/^add(\w*Facade|Facade\w+)$/';
 
     public function __construct(protected ComposerConstrainerConfig $config)
     {
@@ -124,7 +124,7 @@ class ExtendedModuleFinder implements FinderInterface
                 continue;
             }
 
-            if ($this->isDependencyProvider($reflectionClass) && !$this->overridesNonApiMethod($reflectionClass, $extended)) {
+            if ($this->isDependencyProvider($reflectionClass) && !$this->overridesNonApiFacadeMethod($reflectionClass, $extended)) {
                 continue;
             }
 
@@ -139,7 +139,7 @@ class ExtendedModuleFinder implements FinderInterface
         return str_ends_with($reflectionClass->getShortName(), static::DEPENDENCY_PROVIDER_SUFFIX);
     }
 
-    protected function overridesNonApiMethod(ReflectionClass $reflectionClass, ReflectionClass $parentReflectionClass): bool
+    protected function overridesNonApiFacadeMethod(ReflectionClass $reflectionClass, ReflectionClass $parentReflectionClass): bool
     {
         foreach ($reflectionClass->getMethods() as $reflectionMethod) {
             if ($reflectionMethod->getDeclaringClass()->getName() !== $reflectionClass->getName()) {
@@ -150,7 +150,7 @@ class ExtendedModuleFinder implements FinderInterface
                 continue;
             }
 
-            if (preg_match(static::PLUGIN_WIRING_METHOD_PATTERN, $reflectionMethod->getName())) {
+            if (!preg_match(static::FACADE_METHOD_PATTERN, $reflectionMethod->getName())) {
                 continue;
             }
 

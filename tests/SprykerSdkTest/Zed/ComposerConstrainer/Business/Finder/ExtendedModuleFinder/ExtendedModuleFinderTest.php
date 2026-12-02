@@ -132,10 +132,10 @@ class ExtendedModuleFinderTest extends Unit
     /**
      * @return void
      */
-    public function testFindShouldFindTheModuleDependencyProviderWhenNonApiMethodIsOverridden(): void
+    public function testFindShouldFindTheModuleDependencyProviderWhenFacadeMethodIsOverridden(): void
     {
         // Arrange
-        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('NonApiMethodModuleDependencyProvider', false);
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('FacadeMethodModuleDependencyProvider', false, 'addFooFacade');
 
         $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
             return $root;
@@ -153,10 +153,10 @@ class ExtendedModuleFinderTest extends Unit
     /**
      * @return void
      */
-    public function testFindShouldNotFindTheModuleDependencyProviderWhenPluginWiringMethodIsOverridden(): void
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenNonFacadeMethodIsOverridden(): void
     {
         // Arrange
-        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('PluginWiringModuleDependencyProvider', false, 'addFooPlugins');
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('NonFacadeMethodModuleDependencyProvider', false, 'addFooPlugins');
 
         $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
             return $root;
