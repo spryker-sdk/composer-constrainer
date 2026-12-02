@@ -131,11 +131,18 @@ class ExtendedModuleFinder implements FinderInterface
         return $extendedClasses;
     }
 
+    /**
+     * @param \ReflectionClass<object> $reflectionClass
+     */
     protected function isDependencyProvider(ReflectionClass $reflectionClass): bool
     {
         return str_ends_with($reflectionClass->getShortName(), static::DEPENDENCY_PROVIDER_SUFFIX);
     }
 
+    /**
+     * @param \ReflectionClass<object> $reflectionClass
+     * @param \ReflectionClass<object> $parentReflectionClass
+     */
     protected function overridesFacadeMethod(ReflectionClass $reflectionClass, ReflectionClass $parentReflectionClass): bool
     {
         foreach ($reflectionClass->getMethods() as $reflectionMethod) {
