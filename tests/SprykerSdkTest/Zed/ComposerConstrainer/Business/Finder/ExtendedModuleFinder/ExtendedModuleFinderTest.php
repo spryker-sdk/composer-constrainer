@@ -149,4 +149,25 @@ class ExtendedModuleFinderTest extends Unit
         // Assert
         $this->assertCount(1, $usedModuleTransferCollection->getUsedModules());
     }
+
+    /**
+     * @return void
+     */
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenPluginWiringMethodIsOverridden(): void
+    {
+        // Arrange
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('PluginWiringModuleDependencyProvider', false, 'addFooPlugins');
+
+        $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
+            return $root;
+        });
+
+        $ExtendedModuleFinder = new ExtendedModuleFinder($composerConstrainerConfig);
+
+        // Act
+        $usedModuleTransferCollection = $ExtendedModuleFinder->find();
+
+        // Assert
+        $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
+    }
 }

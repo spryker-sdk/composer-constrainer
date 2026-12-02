@@ -26,6 +26,8 @@ class ExtendedModuleFinder implements FinderInterface
 
     protected const string API_TAG_PATTERN = '/@api\b/';
 
+    protected const string PLUGIN_WIRING_METHOD_PATTERN = '/^add\w*Plugins?$/';
+
     public function __construct(protected ComposerConstrainerConfig $config)
     {
     }
@@ -145,6 +147,10 @@ class ExtendedModuleFinder implements FinderInterface
             }
 
             if (!$parentReflectionClass->hasMethod($reflectionMethod->getName())) {
+                continue;
+            }
+
+            if (preg_match(static::PLUGIN_WIRING_METHOD_PATTERN, $reflectionMethod->getName())) {
                 continue;
             }
 

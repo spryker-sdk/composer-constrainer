@@ -158,7 +158,7 @@ CODE;
         return $virtualDirectory;
     }
 
-    public function getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod(string $className, bool $isParentMethodApi): string
+    public function getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod(string $className, bool $isParentMethodApi, string $methodName = 'getFooPlugins'): string
     {
         $parentDocBlock = $isParentMethodApi ? "/**\n     * @api\n     *\n     * @return array\n     */" : "/**\n     * @return array\n     */";
 
@@ -169,7 +169,7 @@ namespace Spryker\Zed\Module;
 class $className
 {
     $parentDocBlock
-    protected function getFooPlugins(): array
+    protected function $methodName(): array
     {
         return [];
     }
@@ -184,7 +184,7 @@ use Spryker\Zed\Module\\$className as Spryker$className;
 
 class $className extends Spryker$className
 {
-    protected function getFooPlugins(): array
+    protected function $methodName(): array
     {
         return [1];
     }
