@@ -14,8 +14,6 @@ class ComposerConstrainerConfig extends AbstractBundleConfig
 {
     /**
      * @api
-     *
-     * @return string
      */
     public function getSourceDirectory(): string
     {
@@ -26,8 +24,6 @@ class ComposerConstrainerConfig extends AbstractBundleConfig
      * @api
      *
      * @codeCoverageIgnore Makes use of constant we only have in project context.
-     *
-     * @return string
      */
     public function getProjectRootPath(): string
     {
@@ -49,8 +45,6 @@ class ComposerConstrainerConfig extends AbstractBundleConfig
      * - When true, customization line count will be ignored as an issue that needs to be fixed.
      *
      * @api
-     *
-     * @return bool
      */
     public function getIsIgnoreLineCount(): bool
     {
@@ -94,8 +88,6 @@ class ComposerConstrainerConfig extends AbstractBundleConfig
 
     /**
      * @api
-     *
-     * @return string
      */
     public function getVendorDirectory(): string
     {

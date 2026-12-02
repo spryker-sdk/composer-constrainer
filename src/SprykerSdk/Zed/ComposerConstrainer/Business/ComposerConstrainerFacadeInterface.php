@@ -16,10 +16,6 @@ interface ComposerConstrainerFacadeInterface
      * - Updates core modules constraints.
      *
      * @api
-     *
-     * @param bool $isStrict
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
      */
     public function updateConstraints(bool $isStrict = false): ComposerConstraintCollectionTransfer;
 
@@ -28,10 +24,6 @@ interface ComposerConstrainerFacadeInterface
      * - Validates core modules constraints.
      *
      * @api
-     *
-     * @param bool $isStrict
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
      */
     public function validateConstraints(bool $isStrict = false): ComposerConstraintCollectionTransfer;
 
@@ -40,8 +32,6 @@ interface ComposerConstrainerFacadeInterface
      * - Validates foreign modules constraints.
      *
      * @api
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
      */
     public function validateForeignConstraints(): ComposerConstraintCollectionTransfer;
 
@@ -50,8 +40,6 @@ interface ComposerConstrainerFacadeInterface
      * - Updates foreign modules constraints.
      *
      * @api
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
      */
     public function updateForeignConstraints(): ComposerConstraintCollectionTransfer;
 }

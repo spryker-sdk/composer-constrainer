@@ -27,9 +27,6 @@ class UsedForeignModuleFinderTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFindReturnsEmptyUsedModuleTransferCollectionWhenDirectoryIsNotValid(): void
     {
         // Arrange
@@ -42,9 +39,6 @@ class UsedForeignModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindSkipsModuleDependencyProvider(): void
     {
         // Arrange
@@ -58,9 +52,6 @@ class UsedForeignModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindSkipsConfigExtended(): void
     {
         $root = $this->tester->getVirtualDirectoryWhereModuleConfigIsExtended();
@@ -73,9 +64,6 @@ class UsedForeignModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindSkipsCoreModules(): void
     {
         // Arrange
@@ -89,9 +77,6 @@ class UsedForeignModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindFindsUsedForeignModule(): void
     {
         // Arrange
@@ -105,11 +90,6 @@ class UsedForeignModuleFinderTest extends Unit
         $this->assertCount(1, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @param string $root
-     *
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\UsedForeignModuleFinder\UsedForeignModuleFinder
-     */
     protected function getFinder(string $root): UsedForeignModuleFinder
     {
         $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {

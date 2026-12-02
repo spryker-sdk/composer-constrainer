@@ -23,28 +23,18 @@ class ComposerJsonReader implements ComposerJsonReaderInterface
      */
     protected $config;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     */
     public function __construct(ComposerConstrainerConfig $config)
     {
         $this->config = $config;
     }
 
-    /**
-     * @return array
-     */
     public function read(): array
     {
         return $this->readFromFilePath($this->config->getProjectRootPath());
     }
 
     /**
-     * @param string $filePath
-     *
      * @throws \RuntimeException
-     *
-     * @return array
      */
     public function readFromFilePath(string $filePath): array
     {

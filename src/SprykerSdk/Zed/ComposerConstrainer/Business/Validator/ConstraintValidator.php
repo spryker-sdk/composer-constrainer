@@ -24,9 +24,6 @@ class ConstraintValidator implements ConstraintValidatorInterface
     ) {
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
-     */
     public function validateConstraints(): ComposerConstraintCollectionTransfer
     {
         $usedModules = $this->getUsedModulesAsComposerName();
@@ -56,11 +53,7 @@ class ConstraintValidator implements ConstraintValidatorInterface
     }
 
     /**
-     * @param string $composerName
      * @param array<\Generated\Shared\Transfer\ComposerConstraintTransfer> $composerConstraints
-     * @param \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer $composerConstraintCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
      */
     protected function addInvalidConstraint(
         string $composerName,
@@ -165,11 +158,6 @@ class ConstraintValidator implements ConstraintValidatorInterface
         return $composerConstraints;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UsedModuleTransfer $usedModuleTransfer
-     *
-     * @return string
-     */
     protected function buildComposerName(UsedModuleTransfer $usedModuleTransfer): string
     {
         return sprintf(
@@ -187,12 +175,6 @@ class ConstraintValidator implements ConstraintValidatorInterface
         return mb_strtolower($name);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer $composerLockConstraintTransfer
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer $composerJsonConstraintTransfer
-     *
-     * @return bool
-     */
     protected function isVersionValid(
         ComposerConstraintTransfer $composerLockConstraintTransfer,
         ComposerConstraintTransfer $composerJsonConstraintTransfer

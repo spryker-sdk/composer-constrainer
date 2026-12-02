@@ -26,9 +26,6 @@ class ExtendedModuleFinderTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFindShouldFindExtendedModule(): void
     {
         // Arrange
@@ -47,9 +44,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(1, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldReturnEmptyUsedModuleTransferCollectionWhenDirectoryIsNotValid(): void
     {
         // Arrange
@@ -66,9 +60,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldNotFindTheModuleConfig(): void
     {
         // Arrange
@@ -87,9 +78,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldNotFindTheModuleDependencyProviderWhenNoMethodIsOverridden(): void
     {
         // Arrange
@@ -108,9 +96,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(0, $useModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldNotFindTheModuleDependencyProviderWhenPluginMethodIsOverridden(): void
     {
         // Arrange
@@ -129,9 +114,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldFindTheModuleDependencyProviderWhenFacadeMethodIsOverridden(): void
     {
         // Arrange
@@ -150,9 +132,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(1, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldNotFindTheModuleDependencyProviderWhenNonFacadeMethodIsOverridden(): void
     {
         // Arrange

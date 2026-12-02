@@ -11,8 +11,5 @@ use Generated\Shared\Transfer\ComposerConstraintCollectionTransfer;
 
 interface ConstraintValidatorInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
-     */
     public function validateConstraints(): ComposerConstraintCollectionTransfer;
 }

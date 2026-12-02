@@ -31,9 +31,6 @@ use SprykerSdk\Zed\ComposerConstrainer\Business\Validator\StrictConstraintValida
  */
 class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Updater\ConstraintUpdaterInterface
-     */
     public function createConstraintUpdater(): ConstraintUpdaterInterface
     {
         return new ConstraintUpdater(
@@ -43,9 +40,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Updater\ConstraintUpdaterInterface
-     */
     public function createStrictConstraintUpdater(): ConstraintUpdaterInterface
     {
         return new StrictConstraintUpdater(
@@ -55,9 +49,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Updater\ConstraintUpdaterInterface
-     */
     public function createForeignConstraintUpdater(): ConstraintUpdaterInterface
     {
         return new ConstraintUpdater(
@@ -67,9 +58,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Validator\ConstraintValidatorInterface
-     */
     public function createConstraintValidator(): ConstraintValidatorInterface
     {
         return new ConstraintValidator(
@@ -79,9 +67,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Validator\ConstraintValidatorInterface
-     */
     public function createStrictConstraintValidator(): ConstraintValidatorInterface
     {
         return new StrictConstraintValidator(
@@ -92,17 +77,11 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface
-     */
     public function createStrictFinder(): FinderInterface
     {
         return new StrictFinder($this->getConfig());
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Validator\ConstraintValidatorInterface
-     */
     public function createForeignConstraintValidator(): ConstraintValidatorInterface
     {
         return new ConstraintValidator(
@@ -112,9 +91,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface
-     */
     public function createUsedModuleFinder(): FinderInterface
     {
         return new Finder(
@@ -122,9 +98,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface
-     */
     public function createForeignModuleFinder(): FinderInterface
     {
         return new Finder(
@@ -138,7 +111,7 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
     public function getFinderStack(): array
     {
         return [
-            $this->createExtendedModuleFinder(),
+        $this->createExtendedModuleFinder(),
         ];
     }
 
@@ -148,13 +121,10 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
     public function getUsedForeignFinderStack(): array
     {
         return [
-            $this->createUsedForeignModuleFinder(),
+        $this->createUsedForeignModuleFinder(),
         ];
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface
-     */
     public function createExtendedModuleFinder(): FinderInterface
     {
         return new ExtendedModuleFinder(
@@ -162,9 +132,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface
-     */
     public function createUsedForeignModuleFinder(): FinderInterface
     {
         return new UsedForeignModuleFinder(
@@ -173,9 +140,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonReaderInterface
-     */
     public function createComposerJsonReader(): ComposerJsonReaderInterface
     {
         return new ComposerJsonReader(
@@ -183,9 +147,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerLock\ComposerLockReaderInterface
-     */
     public function createComposerLockReader(): ComposerLockReaderInterface
     {
         return new ComposerLockReader(
@@ -193,9 +154,6 @@ class ComposerConstrainerBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonWriterInterface
-     */
     public function createComposerJsonWriter(): ComposerJsonWriterInterface
     {
         return new ComposerJsonWriter(

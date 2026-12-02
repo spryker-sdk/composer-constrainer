@@ -29,9 +29,6 @@ class ComposerConstrainerBusinessTester extends Actor
 {
     use _generated\ComposerConstrainerBusinessTesterActions;
 
-    /**
-     * @return string
-     */
     public function getVirtualDirectoryWhereModuleClassIsExtended(): string
     {
         $structure = [
@@ -55,9 +52,6 @@ class ComposerConstrainerBusinessTester extends Actor
         return $virtualDirectory;
     }
 
-    /**
-     * @return string
-     */
     public function getVirtualDirectoryWhereForeignModuleIsUsed(): string
     {
         $structure = [
@@ -88,12 +82,6 @@ class ComposerConstrainerBusinessTester extends Actor
         return $virtualDirectory;
     }
 
-    /**
-     * @param string $vendorName
-     * @param string $namespace
-     *
-     * @return string
-     */
     protected function buildPackageComposerJsonFile(string $vendorName, string $namespace): string
     {
         $fileContent = <<<CODE
@@ -106,9 +94,6 @@ CODE;
         return $fileContent;
     }
 
-    /**
-     * @return string
-     */
     public function getVirtualDirectoryWhereModuleConfigIsExtended(): string
     {
         $structure = [
@@ -132,9 +117,6 @@ CODE;
         return $virtualDirectory;
     }
 
-    /**
-     * @return string
-     */
     public function getVirtualDirectoryWhereModuleDependencyProviderIsExtended(): string
     {
         $structure = [
@@ -158,8 +140,11 @@ CODE;
         return $virtualDirectory;
     }
 
-    public function getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod(string $className, bool $isParentMethodApi, string $methodName = 'getFooPlugins'): string
-    {
+    public function getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod(
+        string $className,
+        bool $isParentMethodApi,
+        string $methodName = 'getFooPlugins'
+    ): string {
         $parentDocBlock = $isParentMethodApi ? "/**\n     * @api\n     *\n     * @return array\n     */" : "/**\n     * @return array\n     */";
 
         $parentContent = <<<CODE
@@ -211,14 +196,6 @@ CODE;
         return $virtualDirectory;
     }
 
-    /**
-     * @param string $path
-     * @param string $organization
-     * @param string $className
-     * @param string $subNamespace
-     *
-     * @return void
-     */
     protected function includeUsedClass(
         string $path,
         string $organization,
@@ -240,13 +217,6 @@ CODE;
         require_once $filePath;
     }
 
-    /**
-     * @param string $organization
-     * @param string $className
-     * @param string $subNamespace
-     *
-     * @return string
-     */
     protected function buildFileContent(
         string $organization,
         string $className,

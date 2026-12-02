@@ -12,8 +12,6 @@ class SprykerReflectionHelper
     /**
      * @example spryker-eco/example-module-name => [SprykerEco, ExampleModuleName]
      *
-     * @param string $packageName
-     *
      * @return array<string>
      */
     public static function packageNameToNamespace(string $packageName): array
@@ -27,11 +25,6 @@ class SprykerReflectionHelper
 
     /**
      * @example (\SprykerSdk\Zed\ComposerConstrainer\Business\SprykerReflector\SprykerEco, \SprykerSdk\Zed\ComposerConstrainer\Business\SprykerReflector\ExampleModuleName) => spryker-eco/example-module-name
-     *
-     * @param string $organisation
-     * @param string $moduleName
-     *
-     * @return string
      */
     public static function namespaceToPackageName(string $organisation, string $moduleName): string
     {
@@ -44,11 +37,6 @@ class SprykerReflectionHelper
 
     /**
      * @example (SprykerEco, Pyz/Zed/ExampleModuleName/anyfile.xml) => spryker-eco/example-module-name
-     *
-     * @param string $organisation
-     * @param string $relativeFilepath
-     *
-     * @return string
      */
     public static function relativeFilePathToPackageName(string $organisation, string $relativeFilepath): string
     {

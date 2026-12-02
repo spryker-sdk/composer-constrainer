@@ -68,9 +68,6 @@ class ComposerConstraintConsole extends Console
      */
     public const OPTION_WITH_FOREIGN_SHORT = 'w';
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         $this
@@ -82,12 +79,6 @@ class ComposerConstraintConsole extends Console
         $this->addOption(static::OPTION_WITH_FOREIGN, static::OPTION_WITH_FOREIGN_SHORT, InputOption::VALUE_NONE, 'Use this option to validate also foreign modules\' constraints.');
     }
 
-    /**
-     * @param \Symfony\Component\Console\Input\InputInterface $input
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         if ($input->getOption(static::OPTION_STRICT_RUN)) {
@@ -105,9 +96,6 @@ class ComposerConstraintConsole extends Console
         return $this->runUpdate();
     }
 
-    /**
-     * @return int
-     */
     protected function runValidation(): int
     {
         $composerConstraintCollectionTransfer = $this->getFacade()->validateConstraints();
@@ -132,13 +120,6 @@ class ComposerConstraintConsole extends Console
         return static::CODE_ERROR;
     }
 
-    /**
-     * @param bool $isDryRun
-     * @param bool $isVerbose
-     * @param string|null $format
-     *
-     * @return int
-     */
     protected function runStrictMode(bool $isDryRun, bool $isVerbose, ?string $format = null): int
     {
         if ($isDryRun) {
@@ -160,13 +141,6 @@ class ComposerConstraintConsole extends Console
         return static::CODE_ERROR;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer $composerConstraintCollectionTransfer
-     * @param bool $isVerbose
-     * @param string|null $format
-     *
-     * @return void
-     */
     protected function outputStrictValidationFindings(
         ComposerConstraintCollectionTransfer $composerConstraintCollectionTransfer,
         bool $isVerbose,
@@ -213,12 +187,6 @@ class ComposerConstraintConsole extends Console
         }
     }
 
-     /**
-      * @param \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer $composerConstraintCollectionTransferA
-      * @param \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer $composerConstraintCollectionTransferB
-      *
-      * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
-      */
     protected function mergeComposerConstraintCollectionTransfers(
         ComposerConstraintCollectionTransfer $composerConstraintCollectionTransferA,
         ComposerConstraintCollectionTransfer $composerConstraintCollectionTransferB
@@ -230,11 +198,6 @@ class ComposerConstraintConsole extends Console
         return $composerConstraintCollectionTransferA;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer $composerConstraintCollectionTransfer
-     *
-     * @return void
-     */
     protected function outputValidationFindings(ComposerConstraintCollectionTransfer $composerConstraintCollectionTransfer): void
     {
         foreach ($composerConstraintCollectionTransfer->getComposerConstraints() as $composerConstraintTransfer) {
@@ -248,9 +211,6 @@ class ComposerConstraintConsole extends Console
         }
     }
 
-    /**
-     * @return int
-     */
     protected function runUpdate(): int
     {
         $composerConstraintCollectionTransfer = $this->getFacade()->updateConstraints();

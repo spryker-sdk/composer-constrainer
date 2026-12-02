@@ -136,10 +136,6 @@ class SprykerClassReflector
      */
     protected $usedCorePackageNamesBuffer;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     */
     public function __construct(ComposerConstrainerConfig $config, SplFileInfo $splFileInfo)
     {
         $this->config = $config;
@@ -199,9 +195,6 @@ class SprykerClassReflector
         return $this->usedCorePackageNamesBuffer;
     }
 
-    /**
-     * @return string
-     */
     public function getFileName(): string
     {
         return $this->fileName;
@@ -231,73 +224,46 @@ class SprykerClassReflector
         return ($this->reflectionClass->getParentClass() !== false) ? $this->reflectionClass->getParentClass()->getMethods() : [];
     }
 
-    /**
-     * @return bool
-     */
     public function getIsParentCore(): bool
     {
         return $this->isParentCore;
     }
 
-    /**
-     * @return bool
-     */
     public function getIsConfiguration(): bool
     {
         return $this->isConfiguration;
     }
 
-    /**
-     * @return string
-     */
     public function getClassName(): string
     {
         return $this->className;
     }
 
-    /**
-     * @return bool
-     */
     public function getIsPublicApi(): bool
     {
         return $this->isPublicApi;
     }
 
-    /**
-     * @return bool
-     */
     public function getIsInterface(): bool
     {
         return $this->isInterface;
     }
 
-    /**
-     * @return bool
-     */
     public function getIsFactory(): bool
     {
         return $this->isFactory;
     }
 
-    /**
-     * @return string
-     */
     public function getParentPackageName(): string
     {
         return $this->parentPackageName;
     }
 
-    /**
-     * @return string
-     */
     public function getParentOrganisation(): string
     {
         return $this->parentOrganisation;
     }
 
-    /**
-     * @return string
-     */
     public function getParentModuleName(): string
     {
         return $this->parentModuleName;

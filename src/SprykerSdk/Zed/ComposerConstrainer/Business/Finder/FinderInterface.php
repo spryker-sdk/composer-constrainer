@@ -11,8 +11,5 @@ use Generated\Shared\Transfer\UsedModuleCollectionTransfer;
 
 interface FinderInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     public function find(): UsedModuleCollectionTransfer;
 }

@@ -9,9 +9,6 @@ namespace SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson;
 
 interface ComposerJsonReaderInterface
 {
-    /**
-     * @return array
-     */
     public function read(): array;
 
     /**
@@ -19,10 +16,5 @@ interface ComposerJsonReaderInterface
      */
     public function getConstraints(): array;
 
-    /**
-     * @param string $filePath
-     *
-     * @return array
-     */
     public function readFromFilePath(string $filePath): array;
 }

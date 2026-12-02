@@ -23,19 +23,11 @@ class ComposerJsonWriter implements ComposerJsonWriterInterface
      */
     protected $config;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     */
     public function __construct(ComposerConstrainerConfig $config)
     {
         $this->config = $config;
     }
 
-    /**
-     * @param array $composerJsonArray
-     *
-     * @return bool
-     */
     public function write(array $composerJsonArray): bool
     {
         $encodedJson = json_encode($composerJsonArray, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
@@ -53,11 +45,7 @@ class ComposerJsonWriter implements ComposerJsonWriterInterface
     }
 
     /**
-     * @param string $composerJsonFileName
-     *
      * @throws \RuntimeException
-     *
-     * @return int
      */
     protected function autoDetectIndentation(string $composerJsonFileName): int
     {
@@ -75,12 +63,7 @@ class ComposerJsonWriter implements ComposerJsonWriterInterface
     }
 
     /**
-     * @param string $encodedJson
-     * @param int $indentation
-     *
      * @throws \RuntimeException
-     *
-     * @return string
      */
     protected function adjustIndentation(string $encodedJson, int $indentation): string
     {

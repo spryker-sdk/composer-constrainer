@@ -29,11 +29,6 @@ class StrictConstraintUpdater implements ConstraintUpdaterInterface
      */
     protected $composerJsonWriter;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Validator\ConstraintValidatorInterface $strictConstraintValidator
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonReaderInterface $composerJsonReader
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonWriterInterface $composerJsonWriter
-     */
     public function __construct(
         ConstraintValidatorInterface $strictConstraintValidator,
         ComposerJsonReaderInterface $composerJsonReader,
@@ -44,9 +39,6 @@ class StrictConstraintUpdater implements ConstraintUpdaterInterface
         $this->composerJsonWriter = $composerJsonWriter;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
-     */
     public function updateConstraints(): ComposerConstraintCollectionTransfer
     {
         $constraintCollectionTransfer = $this->strictConstraintValidator->validateConstraints();

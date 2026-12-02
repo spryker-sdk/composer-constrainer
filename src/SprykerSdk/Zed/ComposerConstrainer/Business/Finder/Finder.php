@@ -24,9 +24,6 @@ class Finder implements FinderInterface
         $this->finders = $finders;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     public function find(): UsedModuleCollectionTransfer
     {
         $usedModuleCollectionTransfer = new UsedModuleCollectionTransfer();
@@ -38,12 +35,6 @@ class Finder implements FinderInterface
         return $usedModuleCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UsedModuleCollectionTransfer $usedModuleCollectionTransfer
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface $usedModuleFinder
-     *
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     protected function addToCollection(
         UsedModuleCollectionTransfer $usedModuleCollectionTransfer,
         FinderInterface $usedModuleFinder

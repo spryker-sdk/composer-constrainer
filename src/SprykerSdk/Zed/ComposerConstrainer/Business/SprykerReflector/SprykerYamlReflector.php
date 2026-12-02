@@ -44,10 +44,6 @@ class SprykerYamlReflector
      */
     protected $fileContent;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     */
     public function __construct(ComposerConstrainerConfig $config, SplFileInfo $splFileInfo)
     {
         $this->config = $config;
@@ -59,25 +55,16 @@ class SprykerYamlReflector
         [, $this->moduleName] = SprykerReflectionHelper::packageNameToNamespace($this->packageName);
     }
 
-    /**
-     * @return string
-     */
     public function getPackageName(): string
     {
         return $this->packageName;
     }
 
-    /**
-     * @return string
-     */
     public function getOrganisation(): string
     {
         return $this->organisation;
     }
 
-    /**
-     * @return string
-     */
     public function getModuleName(): string
     {
         return $this->moduleName;
