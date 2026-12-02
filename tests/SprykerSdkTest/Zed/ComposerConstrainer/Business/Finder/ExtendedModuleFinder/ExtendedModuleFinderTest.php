@@ -90,7 +90,7 @@ class ExtendedModuleFinderTest extends Unit
     /**
      * @return void
      */
-    public function testFindShouldNotFindTheModuleDependencyProvider(): void
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenNoMethodIsOverridden(): void
     {
         // Arrange
         $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderIsExtended();
@@ -106,5 +106,47 @@ class ExtendedModuleFinderTest extends Unit
 
         // Assert
         $this->assertCount(0, $useModuleTransferCollection->getUsedModules());
+    }
+
+    /**
+     * @return void
+     */
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenOnlyApiMethodsAreOverridden(): void
+    {
+        // Arrange
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('ApiMethodModuleDependencyProvider', true);
+
+        $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
+            return $root;
+        });
+
+        $ExtendedModuleFinder = new ExtendedModuleFinder($composerConstrainerConfig);
+
+        // Act
+        $usedModuleTransferCollection = $ExtendedModuleFinder->find();
+
+        // Assert
+        $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
+    }
+
+    /**
+     * @return void
+     */
+    public function testFindShouldFindTheModuleDependencyProviderWhenNonApiMethodIsOverridden(): void
+    {
+        // Arrange
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('NonApiMethodModuleDependencyProvider', false);
+
+        $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
+            return $root;
+        });
+
+        $ExtendedModuleFinder = new ExtendedModuleFinder($composerConstrainerConfig);
+
+        // Act
+        $usedModuleTransferCollection = $ExtendedModuleFinder->find();
+
+        // Assert
+        $this->assertCount(1, $usedModuleTransferCollection->getUsedModules());
     }
 }

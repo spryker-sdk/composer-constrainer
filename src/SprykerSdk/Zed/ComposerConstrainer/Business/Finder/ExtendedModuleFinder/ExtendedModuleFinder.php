@@ -11,6 +11,7 @@ use Closure;
 use Generated\Shared\Transfer\UsedModuleCollectionTransfer;
 use Generated\Shared\Transfer\UsedModuleTransfer;
 use ReflectionClass;
+use ReflectionMethod;
 use Roave\BetterReflection\BetterReflection;
 use Roave\BetterReflection\Reflector\DefaultReflector;
 use Roave\BetterReflection\SourceLocator\Type\SingleFileSourceLocator;
@@ -21,22 +22,14 @@ use Symfony\Component\Finder\SplFileInfo;
 
 class ExtendedModuleFinder implements FinderInterface
 {
-    /**
-     * @var \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig
-     */
-    protected $config;
+    protected const string DEPENDENCY_PROVIDER_SUFFIX = 'DependencyProvider';
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     */
-    public function __construct(ComposerConstrainerConfig $config)
+    protected const string API_TAG_PATTERN = '/@api\b/';
+
+    public function __construct(protected ComposerConstrainerConfig $config)
     {
-        $this->config = $config;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     public function find(): UsedModuleCollectionTransfer
     {
         $usedModuleCollectionTransfer = new UsedModuleCollectionTransfer();
@@ -68,30 +61,15 @@ class ExtendedModuleFinder implements FinderInterface
         return $finder;
     }
 
-    /**
-     * @return \Closure
-     */
     protected function getFileFilter(): Closure
     {
         return function (SplFileInfo $fileInfo) {
-            $filePath = $fileInfo->getPathname();
-            if (preg_match('/src\/(.*?)\/(.*?)\/(.*?)Config.php|src\/(.*?)\/(.*?)\/(.*?)DependencyProvider.php/', $filePath)) {
-                return false;
-            }
-
-            return true;
+            return !preg_match('/src\/(.*?)\/(.*?)\/(.*?)Config.php/', $fileInfo->getPathname());
         };
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UsedModuleCollectionTransfer $usedModuleCollectionTransfer
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     *
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     protected function addExtendedModules(UsedModuleCollectionTransfer $usedModuleCollectionTransfer, SplFileInfo $splFileInfo): UsedModuleCollectionTransfer
     {
-        $fileContent = $splFileInfo->getContents();
         $coreNamespaces = $this->config->getCoreNamespaces();
         $pattern = sprintf('/(?<organization>%s)\\\\(Client|Glue|Shared|Service|Yves|Zed)\\\\(?<module>\w*)\\\\/', implode('|', $coreNamespaces));
 
@@ -112,8 +90,6 @@ class ExtendedModuleFinder implements FinderInterface
     }
 
     /**
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     *
      * @return array<string>
      */
     protected function getExtendedClassesInFile(SplFileInfo $splFileInfo): array
@@ -135,16 +111,55 @@ class ExtendedModuleFinder implements FinderInterface
             $reflectionClass = new ReflectionClass($class->getName());
             $extended = $reflectionClass->getParentClass();
 
-            if ($extended) {
-                $extendedClassNameFragments = explode('\\', $extended->getName());
-                array_shift($extendedClassNameFragments);
-
-                if ($classNameFragments === $extendedClassNameFragments) {
-                    $extendedClasses[] = $extended->getName();
-                }
+            if (!$extended) {
+                continue;
             }
+
+            $extendedClassNameFragments = explode('\\', $extended->getName());
+            array_shift($extendedClassNameFragments);
+
+            if ($classNameFragments !== $extendedClassNameFragments) {
+                continue;
+            }
+
+            if ($this->isDependencyProvider($reflectionClass) && !$this->overridesNonApiMethod($reflectionClass, $extended)) {
+                continue;
+            }
+
+            $extendedClasses[] = $extended->getName();
         }
 
         return $extendedClasses;
+    }
+
+    protected function isDependencyProvider(ReflectionClass $reflectionClass): bool
+    {
+        return str_ends_with($reflectionClass->getShortName(), static::DEPENDENCY_PROVIDER_SUFFIX);
+    }
+
+    protected function overridesNonApiMethod(ReflectionClass $reflectionClass, ReflectionClass $parentReflectionClass): bool
+    {
+        foreach ($reflectionClass->getMethods() as $reflectionMethod) {
+            if ($reflectionMethod->getDeclaringClass()->getName() !== $reflectionClass->getName()) {
+                continue;
+            }
+
+            if (!$parentReflectionClass->hasMethod($reflectionMethod->getName())) {
+                continue;
+            }
+
+            $parentReflectionMethod = $parentReflectionClass->getMethod($reflectionMethod->getName());
+
+            if (!$parentReflectionMethod->isPrivate() && !$this->hasApiTag($parentReflectionMethod)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    protected function hasApiTag(ReflectionMethod $reflectionMethod): bool
+    {
+        return (bool)preg_match(static::API_TAG_PATTERN, (string)$reflectionMethod->getDocComment());
     }
 }

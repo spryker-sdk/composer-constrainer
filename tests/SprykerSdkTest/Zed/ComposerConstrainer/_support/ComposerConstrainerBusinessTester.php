@@ -158,6 +158,59 @@ CODE;
         return $virtualDirectory;
     }
 
+    public function getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod(string $className, bool $isParentMethodApi): string
+    {
+        $parentDocBlock = $isParentMethodApi ? "/**\n     * @api\n     *\n     * @return array\n     */" : "/**\n     * @return array\n     */";
+
+        $parentContent = <<<CODE
+<?php
+namespace Spryker\Zed\Module;
+
+class $className
+{
+    $parentDocBlock
+    protected function getFooPlugins(): array
+    {
+        return [];
+    }
+}
+CODE;
+
+        $projectContent = <<<CODE
+<?php
+namespace Project\Zed\Module;
+
+use Spryker\Zed\Module\\$className as Spryker$className;
+
+class $className extends Spryker$className
+{
+    protected function getFooPlugins(): array
+    {
+        return [1];
+    }
+}
+CODE;
+
+        $virtualDirectory = $this->getVirtualDirectory([
+            'src' => [
+                'Project' => [
+                    'Zed' => [
+                        'Module' => [
+                            $className . '.php' => $projectContent,
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        $parentFilePath = $virtualDirectory . $className . '.php';
+        file_put_contents($parentFilePath, $parentContent);
+        require_once $parentFilePath;
+        require_once $virtualDirectory . 'src/Project/Zed/Module/' . $className . '.php';
+
+        return $virtualDirectory;
+    }
+
     /**
      * @param string $path
      * @param string $organization
