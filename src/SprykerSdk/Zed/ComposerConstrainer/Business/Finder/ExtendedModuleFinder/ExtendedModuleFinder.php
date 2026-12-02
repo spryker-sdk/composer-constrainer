@@ -11,7 +11,6 @@ use Closure;
 use Generated\Shared\Transfer\UsedModuleCollectionTransfer;
 use Generated\Shared\Transfer\UsedModuleTransfer;
 use ReflectionClass;
-use ReflectionMethod;
 use Roave\BetterReflection\BetterReflection;
 use Roave\BetterReflection\Reflector\DefaultReflector;
 use Roave\BetterReflection\SourceLocator\Type\SingleFileSourceLocator;
@@ -23,8 +22,6 @@ use Symfony\Component\Finder\SplFileInfo;
 class ExtendedModuleFinder implements FinderInterface
 {
     protected const string DEPENDENCY_PROVIDER_SUFFIX = 'DependencyProvider';
-
-    protected const string API_TAG_PATTERN = '/@api\b/';
 
     protected const string FACADE_METHOD_PATTERN = '/^add(\w*Facade|Facade\w+)$/';
 
@@ -124,7 +121,7 @@ class ExtendedModuleFinder implements FinderInterface
                 continue;
             }
 
-            if ($this->isDependencyProvider($reflectionClass) && !$this->overridesNonApiFacadeMethod($reflectionClass, $extended)) {
+            if ($this->isDependencyProvider($reflectionClass) && !$this->overridesFacadeMethod($reflectionClass, $extended)) {
                 continue;
             }
 
@@ -139,14 +136,10 @@ class ExtendedModuleFinder implements FinderInterface
         return str_ends_with($reflectionClass->getShortName(), static::DEPENDENCY_PROVIDER_SUFFIX);
     }
 
-    protected function overridesNonApiFacadeMethod(ReflectionClass $reflectionClass, ReflectionClass $parentReflectionClass): bool
+    protected function overridesFacadeMethod(ReflectionClass $reflectionClass, ReflectionClass $parentReflectionClass): bool
     {
         foreach ($reflectionClass->getMethods() as $reflectionMethod) {
             if ($reflectionMethod->getDeclaringClass()->getName() !== $reflectionClass->getName()) {
-                continue;
-            }
-
-            if (!$parentReflectionClass->hasMethod($reflectionMethod->getName())) {
                 continue;
             }
 
@@ -154,18 +147,11 @@ class ExtendedModuleFinder implements FinderInterface
                 continue;
             }
 
-            $parentReflectionMethod = $parentReflectionClass->getMethod($reflectionMethod->getName());
-
-            if (!$parentReflectionMethod->isPrivate() && !$this->hasApiTag($parentReflectionMethod)) {
+            if ($parentReflectionClass->hasMethod($reflectionMethod->getName()) && !$parentReflectionClass->getMethod($reflectionMethod->getName())->isPrivate()) {
                 return true;
             }
         }
 
         return false;
-    }
-
-    protected function hasApiTag(ReflectionMethod $reflectionMethod): bool
-    {
-        return (bool)preg_match(static::API_TAG_PATTERN, (string)$reflectionMethod->getDocComment());
     }
 }

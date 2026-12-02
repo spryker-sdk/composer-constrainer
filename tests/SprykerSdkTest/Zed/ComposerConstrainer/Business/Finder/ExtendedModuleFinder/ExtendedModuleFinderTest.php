@@ -111,10 +111,10 @@ class ExtendedModuleFinderTest extends Unit
     /**
      * @return void
      */
-    public function testFindShouldNotFindTheModuleDependencyProviderWhenOnlyApiMethodsAreOverridden(): void
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenPluginMethodIsOverridden(): void
     {
         // Arrange
-        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('ApiMethodModuleDependencyProvider', true);
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('PluginMethodModuleDependencyProvider', true);
 
         $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
             return $root;
