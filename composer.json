@@ -16,7 +16,6 @@
         "phpstan/phpstan": "^1.2.0",
         "spryker/code-sniffer": "*",
         "spryker/console": "*",
-        "spryker/module": "*",
         "spryker/testify": "^3.15.0"
     },
     "autoload": {

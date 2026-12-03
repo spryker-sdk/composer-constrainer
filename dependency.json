@@ -4,6 +4,7 @@
         "roave/better-reflection": "Provides reflection wrapper used for code analysis."
     },
     "exclude": {
+        "spryker/module": "False positive, the class name is only a part of a template of generated test code.",
         "spryker/testify": "Only needed for require-dev."
     },
     "include-dev": {
