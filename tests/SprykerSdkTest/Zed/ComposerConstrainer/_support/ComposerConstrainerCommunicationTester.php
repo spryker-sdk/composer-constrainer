@@ -29,12 +29,6 @@ class ComposerConstrainerCommunicationTester extends Actor
 {
     use _generated\ComposerConstrainerCommunicationTesterActions;
 
-    /**
-     * @param string $name
-     * @param string $version
-     *
-     * @return void
-     */
     public function assertComposerRequire(string $name, string $version): void
     {
         $composerJsonArray = json_decode(file_get_contents($this->getVirtualDirectory() . 'composer.json'), true);
@@ -44,12 +38,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         $this->assertSame($version, $composerJsonArray['require'][$name]);
     }
 
-    /**
-     * @param string $name
-     * @param string $version
-     *
-     * @return void
-     */
     public function assertComposerRequireDev(string $name, string $version): void
     {
         $composerJsonArray = json_decode(file_get_contents($this->getVirtualDirectory() . 'composer.json'), true);
@@ -59,13 +47,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         $this->assertSame($version, $composerJsonArray['require-dev'][$name]);
     }
 
-    /**
-     * @param string $package
-     * @param string $version
-     * @param string $section
-     *
-     * @return void
-     */
     public function haveComposerJsonAndOverriddenClass(string $package, string $version, string $section = 'require'): void
     {
         $composerJsonArray = [
@@ -84,13 +65,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         $this->mockConfigMethod('getProjectRootPath', $virtualDirectory);
     }
 
-    /**
-     * @param string $package
-     * @param string $version
-     * @param string $section
-     *
-     * @return void
-     */
     public function haveUnConstrainedComposerAndOverriddenClass(string $package, string $version, string $section = 'require'): void
     {
         $composerJsonArray = [
@@ -116,13 +90,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         $this->mockConfigMethod('getProjectRootPath', $virtualDirectory);
     }
 
-    /**
-     * @param string $package
-     * @param string $version
-     * @param string $section
-     *
-     * @return void
-     */
     public function haveConstrainedComposerAndOverriddenClass(string $package, string $version, string $section = 'require'): void
     {
         $composerJsonArray = [
@@ -150,9 +117,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         $this->mockConfigMethod('getProjectRootPath', $virtualDirectory);
     }
 
-    /**
-     * @return void
-     */
     public function haveOverriddenClass(): void
     {
         $composerJsonArray = [
@@ -168,12 +132,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         $this->mockConfigMethod('getProjectRootPath', $virtualDirectory);
     }
 
-    /**
-     * @param array $composerJsonArray
-     * @param array $composerLockAsArray
-     *
-     * @return array
-     */
     protected function getStructure(array $composerJsonArray, array $composerLockAsArray = []): array
     {
         return [
@@ -191,13 +149,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         ];
     }
 
-    /**
-     * @param string $package
-     * @param string $version
-     * @param string $section
-     *
-     * @return void
-     */
     public function haveComposerJson(string $package, string $version, string $section = 'require'): void
     {
         $composerJsonArray = [
@@ -225,13 +176,6 @@ class ComposerConstrainerCommunicationTester extends Actor
         $this->mockConfigMethod('getProjectRootPath', $virtualDirectory);
     }
 
-    /**
-     * @param string $root
-     * @param string $organization
-     * @param string $className
-     *
-     * @return void
-     */
     protected function includeUsedClass(string $root, string $organization, string $className): void
     {
         $fileContent = <<<CODE
@@ -249,12 +193,6 @@ CODE;
         require_once $filePath;
     }
 
-    /**
-     * @param string $organization
-     * @param string $className
-     *
-     * @return string
-     */
     protected function buildFileContent(string $organization, string $className): string
     {
         $fileContent = <<<CODE

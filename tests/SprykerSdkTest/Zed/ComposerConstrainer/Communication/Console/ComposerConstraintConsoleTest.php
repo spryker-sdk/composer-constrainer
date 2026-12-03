@@ -29,9 +29,6 @@ class ComposerConstraintConsoleTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExecuteInDryRunWillOutputErrorCodeWhenModuleExtendedAndConstrainedWithCaret(): void
     {
         $this->tester->haveUnConstrainedComposerAndOverriddenClass('spryker/module', '^1.0.0');
@@ -51,9 +48,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->assertSame(ComposerConstraintConsole::CODE_ERROR, $commandTester->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteInDryRunWillOutputErrorCodeAndMessageWhenModuleExtendedButNotConstrainedInComposerJson(): void
     {
         $this->tester->haveUnConstrainedComposerAndOverriddenClass('spryker/module', '1.0.0');
@@ -74,9 +68,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->assertRegExp('/"spryker\/module" expected in version "~1.0.0" to be locked down in your composer.json/', $commandTester->getDisplay());
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteInDryRunWillOutputSuccessCodeWhenNoExtendedModuleFound(): void
     {
         $this->tester->haveComposerJson('spryker/module', '^1.0.0');
@@ -96,9 +87,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->assertSame(ComposerConstraintConsole::CODE_SUCCESS, $commandTester->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteInDryRunWillOutputSuccessCodeWhenModuleExtendedAndConstrainedWithExactZeroMajorVersion(): void
     {
         $this->tester->haveConstrainedComposerAndOverriddenClass('spryker/module', '0.1.0');
@@ -117,9 +105,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->assertSame(ComposerConstraintConsole::CODE_SUCCESS, $commandTester->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteInDryRunWillOutputErrorCodeWhenModuleExtendedAndConstrainedWithExactNonZeroMajorVersion(): void
     {
         $this->tester->haveConstrainedComposerAndOverriddenClass('spryker/module', '1.0.0');
@@ -138,9 +123,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->assertSame(ComposerConstraintConsole::CODE_ERROR, $commandTester->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteInDryRunWillOutputSuccessCodeWhenModuleExtendedAndConstrainedWithTilde(): void
     {
         $this->tester->haveConstrainedComposerAndOverriddenClass('spryker/module', '~1.0.0');
@@ -159,9 +141,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->assertSame(ComposerConstraintConsole::CODE_SUCCESS, $commandTester->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteWillUpdateComposerJsonRequireWhenModuleExtendedAndConstrainedWithCaret(): void
     {
         $this->tester->haveUnConstrainedComposerAndOverriddenClass('spryker/module', '^1.0.0');
@@ -179,9 +158,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->tester->assertComposerRequire('spryker/module', '~1.0.0');
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteWillAddComposerJsonRequireWhenModuleExtendedAndNotConstrainedInComposerJson(): void
     {
         $this->tester->haveUnConstrainedComposerAndOverriddenClass('spryker/module', '1.0.0');
@@ -199,9 +175,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->tester->assertComposerRequire('spryker/module', '~1.0.0');
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteWillUpdateComposerJsonRequireDevWhenModuleExtendedAndConstrainedWithCaret(): void
     {
         $this->tester->haveUnConstrainedComposerAndOverriddenClass('spryker/module', '^1.0.0', 'require-dev');
@@ -219,9 +192,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->tester->assertComposerRequireDev('spryker/module', '~1.0.0');
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteWillNotUpdateComposerJsonWhenNoViolationFound(): void
     {
         $this->tester->haveComposerJson('spryker/module', '^1.0.0');
@@ -239,9 +209,6 @@ class ComposerConstraintConsoleTest extends Unit
         $this->assertSame(ComposerConstraintConsole::CODE_SUCCESS, $commandTester->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteWillNotUpdateComposerJsonWhenMoreThanOneMatchingModuleFound(): void
     {
         $this->tester->haveUnConstrainedComposerAndOverriddenClass('spryker/module', '^1.0.0');

@@ -21,22 +21,14 @@ use Symfony\Component\Finder\SplFileInfo;
 
 class ExtendedModuleFinder implements FinderInterface
 {
-    /**
-     * @var \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig
-     */
-    protected $config;
+    protected const string DEPENDENCY_PROVIDER_SUFFIX = 'DependencyProvider';
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     */
-    public function __construct(ComposerConstrainerConfig $config)
+    protected const string FACADE_METHOD_PATTERN = '/^add(\w*Facade|Facade\w+)$/';
+
+    public function __construct(protected ComposerConstrainerConfig $config)
     {
-        $this->config = $config;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     public function find(): UsedModuleCollectionTransfer
     {
         $usedModuleCollectionTransfer = new UsedModuleCollectionTransfer();
@@ -68,30 +60,15 @@ class ExtendedModuleFinder implements FinderInterface
         return $finder;
     }
 
-    /**
-     * @return \Closure
-     */
     protected function getFileFilter(): Closure
     {
         return function (SplFileInfo $fileInfo) {
-            $filePath = $fileInfo->getPathname();
-            if (preg_match('/src\/(.*?)\/(.*?)\/(.*?)Config.php|src\/(.*?)\/(.*?)\/(.*?)DependencyProvider.php/', $filePath)) {
-                return false;
-            }
-
-            return true;
+            return !preg_match('/src\/(.*?)\/(.*?)\/(.*?)Config.php/', $fileInfo->getPathname());
         };
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UsedModuleCollectionTransfer $usedModuleCollectionTransfer
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     *
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     protected function addExtendedModules(UsedModuleCollectionTransfer $usedModuleCollectionTransfer, SplFileInfo $splFileInfo): UsedModuleCollectionTransfer
     {
-        $fileContent = $splFileInfo->getContents();
         $coreNamespaces = $this->config->getCoreNamespaces();
         $pattern = sprintf('/(?<organization>%s)\\\\(Client|Glue|Shared|Service|Yves|Zed)\\\\(?<module>\w*)\\\\/', implode('|', $coreNamespaces));
 
@@ -112,8 +89,6 @@ class ExtendedModuleFinder implements FinderInterface
     }
 
     /**
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     *
      * @return array<string>
      */
     protected function getExtendedClassesInFile(SplFileInfo $splFileInfo): array
@@ -135,16 +110,55 @@ class ExtendedModuleFinder implements FinderInterface
             $reflectionClass = new ReflectionClass($class->getName());
             $extended = $reflectionClass->getParentClass();
 
-            if ($extended) {
-                $extendedClassNameFragments = explode('\\', $extended->getName());
-                array_shift($extendedClassNameFragments);
-
-                if ($classNameFragments === $extendedClassNameFragments) {
-                    $extendedClasses[] = $extended->getName();
-                }
+            if (!$extended) {
+                continue;
             }
+
+            $extendedClassNameFragments = explode('\\', $extended->getName());
+            array_shift($extendedClassNameFragments);
+
+            if ($classNameFragments !== $extendedClassNameFragments) {
+                continue;
+            }
+
+            if ($this->isDependencyProvider($reflectionClass) && !$this->overridesFacadeMethod($reflectionClass, $extended)) {
+                continue;
+            }
+
+            $extendedClasses[] = $extended->getName();
         }
 
         return $extendedClasses;
+    }
+
+    /**
+     * @param \ReflectionClass<object> $reflectionClass
+     */
+    protected function isDependencyProvider(ReflectionClass $reflectionClass): bool
+    {
+        return str_ends_with($reflectionClass->getShortName(), static::DEPENDENCY_PROVIDER_SUFFIX);
+    }
+
+    /**
+     * @param \ReflectionClass<object> $reflectionClass
+     * @param \ReflectionClass<object> $parentReflectionClass
+     */
+    protected function overridesFacadeMethod(ReflectionClass $reflectionClass, ReflectionClass $parentReflectionClass): bool
+    {
+        foreach ($reflectionClass->getMethods() as $reflectionMethod) {
+            if ($reflectionMethod->getDeclaringClass()->getName() !== $reflectionClass->getName()) {
+                continue;
+            }
+
+            if (!preg_match(static::FACADE_METHOD_PATTERN, $reflectionMethod->getName())) {
+                continue;
+            }
+
+            if ($parentReflectionClass->hasMethod($reflectionMethod->getName()) && !$parentReflectionClass->getMethod($reflectionMethod->getName())->isPrivate()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

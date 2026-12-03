@@ -26,9 +26,6 @@ class ExtendedModuleFinderTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFindShouldFindExtendedModule(): void
     {
         // Arrange
@@ -47,9 +44,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(1, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldReturnEmptyUsedModuleTransferCollectionWhenDirectoryIsNotValid(): void
     {
         // Arrange
@@ -66,9 +60,6 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShouldNotFindTheModuleConfig(): void
     {
         // Arrange
@@ -87,10 +78,7 @@ class ExtendedModuleFinderTest extends Unit
         $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 
-    /**
-     * @return void
-     */
-    public function testFindShouldNotFindTheModuleDependencyProvider(): void
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenNoMethodIsOverridden(): void
     {
         // Arrange
         $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderIsExtended();
@@ -106,5 +94,59 @@ class ExtendedModuleFinderTest extends Unit
 
         // Assert
         $this->assertCount(0, $useModuleTransferCollection->getUsedModules());
+    }
+
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenPluginMethodIsOverridden(): void
+    {
+        // Arrange
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('PluginMethodModuleDependencyProvider', true);
+
+        $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
+            return $root;
+        });
+
+        $ExtendedModuleFinder = new ExtendedModuleFinder($composerConstrainerConfig);
+
+        // Act
+        $usedModuleTransferCollection = $ExtendedModuleFinder->find();
+
+        // Assert
+        $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
+    }
+
+    public function testFindShouldFindTheModuleDependencyProviderWhenFacadeMethodIsOverridden(): void
+    {
+        // Arrange
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('FacadeMethodModuleDependencyProvider', false, 'addFooFacade');
+
+        $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
+            return $root;
+        });
+
+        $ExtendedModuleFinder = new ExtendedModuleFinder($composerConstrainerConfig);
+
+        // Act
+        $usedModuleTransferCollection = $ExtendedModuleFinder->find();
+
+        // Assert
+        $this->assertCount(1, $usedModuleTransferCollection->getUsedModules());
+    }
+
+    public function testFindShouldNotFindTheModuleDependencyProviderWhenNonFacadeMethodIsOverridden(): void
+    {
+        // Arrange
+        $root = $this->tester->getVirtualDirectoryWhereModuleDependencyProviderOverridesMethod('NonFacadeMethodModuleDependencyProvider', false, 'addFooPlugins');
+
+        $composerConstrainerConfig = $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {
+            return $root;
+        });
+
+        $ExtendedModuleFinder = new ExtendedModuleFinder($composerConstrainerConfig);
+
+        // Act
+        $usedModuleTransferCollection = $ExtendedModuleFinder->find();
+
+        // Assert
+        $this->assertCount(0, $usedModuleTransferCollection->getUsedModules());
     }
 }

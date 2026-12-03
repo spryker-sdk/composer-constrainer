@@ -59,10 +59,6 @@ class SprykerXmlReflector
      */
     protected $isNavigation;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     */
     public function __construct(ComposerConstrainerConfig $config, SplFileInfo $splFileInfo)
     {
         $this->config = $config;
@@ -79,49 +75,31 @@ class SprykerXmlReflector
         $this->isSchema = (bool)preg_match('/schema\.xml/', $fileName);
     }
 
-    /**
-     * @return string
-     */
     public function getPackageName(): string
     {
         return $this->packageName;
     }
 
-    /**
-     * @return string
-     */
     public function getOrganisation(): string
     {
         return $this->organisation;
     }
 
-    /**
-     * @return string
-     */
     public function getModuleName(): string
     {
         return $this->moduleName;
     }
 
-    /**
-     * @return bool
-     */
     public function getIsTransfer(): bool
     {
         return $this->isTransfer;
     }
 
-    /**
-     * @return bool
-     */
     public function getIsNavigation(): bool
     {
         return $this->isNavigation;
     }
 
-    /**
-     * @return bool
-     */
     public function getIsSchema(): bool
     {
         return $this->isSchema;

@@ -24,9 +24,6 @@ class ComposerJsonWriterTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testWriteDefaultIndentation(): void
     {
         // Arrange
@@ -54,9 +51,6 @@ class ComposerJsonWriterTest extends Unit
         $this->assertStringEqualsFile($file, $content);
     }
 
-    /**
-     * @return void
-     */
     public function testWriteTwoSpaceIndentation(): void
     {
         // Arrange
@@ -85,11 +79,6 @@ class ComposerJsonWriterTest extends Unit
         $this->assertStringEqualsFile($file, $content);
     }
 
-    /**
-     * @param string $root
-     *
-     * @return \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonWriter
-     */
     protected function getWriter(string $root): ComposerJsonWriter
     {
         $this->tester->mockConfigMethod('getProjectRootPath', function () use ($root) {

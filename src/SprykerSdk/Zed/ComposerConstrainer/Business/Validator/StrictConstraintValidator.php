@@ -38,12 +38,6 @@ class StrictConstraintValidator implements ConstraintValidatorInterface
      */
     protected $composerLockReader;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface $strictFinder
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonReaderInterface $composerJsonReader
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerLock\ComposerLockReaderInterface $composerLockReader
-     */
     public function __construct(
         ComposerConstrainerConfig $config,
         FinderInterface $strictFinder,
@@ -56,9 +50,6 @@ class StrictConstraintValidator implements ConstraintValidatorInterface
         $this->composerLockReader = $composerLockReader;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
-     */
     public function validateConstraints(): ComposerConstraintCollectionTransfer
     {
         $composerConstraintCollectionTransfer = new ComposerConstraintCollectionTransfer();
@@ -101,12 +92,7 @@ class StrictConstraintValidator implements ConstraintValidatorInterface
     }
 
     /**
-     * @param bool|null $isCustomized
-     * @param bool|null $isConfigured
-     * @param int $customizedLineCount
      * @param array<string> $reasons
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintModuleInfoTransfer
      */
     protected function createModuleInfoTransfer(
         ?bool $isCustomized,
@@ -128,12 +114,6 @@ class StrictConstraintValidator implements ConstraintValidatorInterface
      * Specification:
      * - Calculates what lock and version are defined in composer.json for a given module.
      * - Uses feature inherited lock and version from composer.lock in case module is NOT defined in composer.json.
-     *
-     * @param \Generated\Shared\Transfer\ComposerConstraintModuleInfoTransfer $usedModuleInfo
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer|null $definedConstraint
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer|null $featureConstraint
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintModuleInfoTransfer
      */
     protected function setDefinedModuleInfo(
         ComposerConstraintModuleInfoTransfer $usedModuleInfo,
@@ -162,11 +142,6 @@ class StrictConstraintValidator implements ConstraintValidatorInterface
     /**
      * Specification:
      * - Calculates what version is defined in composer.lock for a given module.
-     *
-     * @param \Generated\Shared\Transfer\ComposerConstraintModuleInfoTransfer $usedModuleInfo
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer|null $lockConstraint
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintModuleInfoTransfer
      */
     protected function setLockModuleInfo(
         ComposerConstraintModuleInfoTransfer $usedModuleInfo,
@@ -185,10 +160,6 @@ class StrictConstraintValidator implements ConstraintValidatorInterface
      * - Defined constraint lock is either missing or major (^), minor (~) or patch ("")
      * - If defined constraint is missing then module usage constraint drives the expectation
      * - If defined constraint is present then the smaller lock is the expectation
-     *
-     * @param \Generated\Shared\Transfer\ComposerConstraintModuleInfoTransfer $usedModuleInfo
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintModuleInfoTransfer
      */
     protected function setExpectation(ComposerConstraintModuleInfoTransfer $usedModuleInfo): ComposerConstraintModuleInfoTransfer
     {
@@ -238,10 +209,6 @@ class StrictConstraintValidator implements ConstraintValidatorInterface
      * @example "^3.7.1" => "^"
      * @example "" => ""
      * @example "8.2.1" => ""
-     *
-     * @param string $version
-     *
-     * @return string
      */
     protected function extractConstraintLock(string $version): string
     {

@@ -11,53 +11,19 @@ use Generated\Shared\Transfer\ComposerConstraintCollectionTransfer;
 use Generated\Shared\Transfer\ComposerConstraintTransfer;
 use Generated\Shared\Transfer\ConstraintMessageTransfer;
 use Generated\Shared\Transfer\UsedModuleTransfer;
-use Laminas\Filter\FilterChain;
-use Laminas\Filter\StringToLower;
-use Laminas\Filter\Word\CamelCaseToDash;
 use SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonReaderInterface;
 use SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerLock\ComposerLockReaderInterface;
 use SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface;
 
 class ConstraintValidator implements ConstraintValidatorInterface
 {
-    /**
-     * @var \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface
-     */
-    protected $usedModuleFinder;
-
-    /**
-     * @var \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonReaderInterface
-     */
-    protected $composerJsonReader;
-
-    /**
-     * @var \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerLock\ComposerLockReaderInterface
-     */
-    protected $composerLockReader;
-
-    /**
-     * @var \Laminas\Filter\FilterChain|null
-     */
-    protected $filterChain;
-
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Finder\FinderInterface $usedModuleFinder
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonReaderInterface $composerJsonReader
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerLock\ComposerLockReaderInterface $composerLockReader
-     */
     public function __construct(
-        FinderInterface $usedModuleFinder,
-        ComposerJsonReaderInterface $composerJsonReader,
-        ComposerLockReaderInterface $composerLockReader
+        protected FinderInterface $usedModuleFinder,
+        protected ComposerJsonReaderInterface $composerJsonReader,
+        protected ComposerLockReaderInterface $composerLockReader,
     ) {
-        $this->usedModuleFinder = $usedModuleFinder;
-        $this->composerJsonReader = $composerJsonReader;
-        $this->composerLockReader = $composerLockReader;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
-     */
     public function validateConstraints(): ComposerConstraintCollectionTransfer
     {
         $usedModules = $this->getUsedModulesAsComposerName();
@@ -87,11 +53,7 @@ class ConstraintValidator implements ConstraintValidatorInterface
     }
 
     /**
-     * @param string $composerName
      * @param array<\Generated\Shared\Transfer\ComposerConstraintTransfer> $composerConstraints
-     * @param \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer $composerConstraintCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
      */
     protected function addInvalidConstraint(
         string $composerName,
@@ -196,41 +158,23 @@ class ConstraintValidator implements ConstraintValidatorInterface
         return $composerConstraints;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UsedModuleTransfer $usedModuleTransfer
-     *
-     * @return string
-     */
     protected function buildComposerName(UsedModuleTransfer $usedModuleTransfer): string
     {
         return sprintf(
             '%s/%s',
-            $this->getFilterChain()->filter($usedModuleTransfer->getOrganization()),
-            $this->getFilterChain()->filter($usedModuleTransfer->getModule()),
+            $this->toDashedLowerCase((string)$usedModuleTransfer->getOrganization()),
+            $this->toDashedLowerCase((string)$usedModuleTransfer->getModule()),
         );
     }
 
-    /**
-     * @return \Laminas\Filter\FilterChain
-     */
-    protected function getFilterChain(): FilterChain
+    protected function toDashedLowerCase(string $name): string
     {
-        if ($this->filterChain === null) {
-            $this->filterChain = new FilterChain();
-            $this->filterChain
-                ->attach(new CamelCaseToDash())
-                ->attach(new StringToLower());
-        }
+        $name = (string)preg_replace('/(?<=\p{Lu})(\p{Lu}\p{Ll})/u', '-$1', $name);
+        $name = (string)preg_replace('/(?<=[\p{Ll}\p{Nd}])(\p{Lu})/u', '-$1', $name);
 
-        return $this->filterChain;
+        return mb_strtolower($name);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer $composerLockConstraintTransfer
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer $composerJsonConstraintTransfer
-     *
-     * @return bool
-     */
     protected function isVersionValid(
         ComposerConstraintTransfer $composerLockConstraintTransfer,
         ComposerConstraintTransfer $composerJsonConstraintTransfer

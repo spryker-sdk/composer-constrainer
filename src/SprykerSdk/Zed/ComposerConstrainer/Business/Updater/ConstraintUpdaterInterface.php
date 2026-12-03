@@ -11,8 +11,5 @@ use Generated\Shared\Transfer\ComposerConstraintCollectionTransfer;
 
 interface ConstraintUpdaterInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\ComposerConstraintCollectionTransfer
-     */
     public function updateConstraints(): ComposerConstraintCollectionTransfer;
 }

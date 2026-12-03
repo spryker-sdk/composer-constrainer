@@ -15,7 +15,6 @@ use Codeception\Lib\ModuleContainer;
 trait ModuleHelperConfigTrait
 {
     /**
-     * @param \Codeception\Lib\ModuleContainer $moduleContainer
      * @param array|null $config
      */
     public function __construct(ModuleContainer $moduleContainer, ?array $config = null)
@@ -25,8 +24,5 @@ trait ModuleHelperConfigTrait
         parent::__construct($moduleContainer, $config);
     }
 
-    /**
-     * @return void
-     */
     abstract protected function setDefaultConfig(): void;
 }

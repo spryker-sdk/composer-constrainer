@@ -26,17 +26,11 @@ class StrictFinder implements FinderInterface
      */
     protected $config;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     */
     public function __construct(ComposerConstrainerConfig $config)
     {
         $this->config = $config;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     public function find(): UsedModuleCollectionTransfer
     {
         $usedModuleCollectionTransfer = new UsedModuleCollectionTransfer();
@@ -97,7 +91,6 @@ class StrictFinder implements FinderInterface
      * - Validation.yaml changes CAN NOT be transformed to pluggable so no impact on line count
      *
      * @param array<\Generated\Shared\Transfer\UsedModuleTransfer> $usedModules
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\SprykerReflector\SprykerYamlReflector $sprykerYamlReflector
      *
      * @return array<\Generated\Shared\Transfer\UsedModuleTransfer>
      */
@@ -126,7 +119,6 @@ class StrictFinder implements FinderInterface
      * - Schema changes CAN NOT be transformed to pluggable so no impact on line count
      *
      * @param array<\Generated\Shared\Transfer\UsedModuleTransfer> $usedModules
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\SprykerReflector\SprykerXmlReflector $sprykerXmlReflector
      *
      * @return array<\Generated\Shared\Transfer\UsedModuleTransfer>
      */
@@ -160,7 +152,6 @@ class StrictFinder implements FinderInterface
      * @todo Twig rules need to be defined
      *
      * @param array<\Generated\Shared\Transfer\UsedModuleTransfer> $usedModules
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
      *
      * @return array<\Generated\Shared\Transfer\UsedModuleTransfer>
      */
@@ -177,7 +168,6 @@ class StrictFinder implements FinderInterface
      * - All customization lines are added to line count except Factory
      *
      * @param array<\Generated\Shared\Transfer\UsedModuleTransfer> $usedModules
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\SprykerReflector\SprykerClassReflector $sprykerClassReflector
      *
      * @return array<\Generated\Shared\Transfer\UsedModuleTransfer>
      */
@@ -231,7 +221,6 @@ class StrictFinder implements FinderInterface
      * @todo Implement evaluation for called method access modifier (according in description)
      *
      * @param array<\Generated\Shared\Transfer\UsedModuleTransfer> $usedModules
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\SprykerReflector\SprykerClassReflector $sprykerClassReflector
      *
      * @return array<\Generated\Shared\Transfer\UsedModuleTransfer>
      */
@@ -295,11 +284,6 @@ class StrictFinder implements FinderInterface
      * - Calculates body line count.
      * - Abstract and interface methods have EndLine = null
      * - Regular methods have to be compensated with -2 according to StartLine and EndLine concept.
-     *
-     * @param \ReflectionMethod $method
-     * @param bool $isClassInterface
-     *
-     * @return int
      */
     protected function getMethodBodySize(ReflectionMethod $method, bool $isClassInterface): int
     {
@@ -316,7 +300,6 @@ class StrictFinder implements FinderInterface
      * - Another core module: using another core module's non-external API is prohibited
      *
      * @param array<\Generated\Shared\Transfer\UsedModuleTransfer> $usedModules
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\SprykerReflector\SprykerClassReflector $sprykerClassReflector
      *
      * @return array<\Generated\Shared\Transfer\UsedModuleTransfer>
      */
@@ -343,11 +326,6 @@ class StrictFinder implements FinderInterface
      * - Instantiates missing searched element in the provided array by reference.
      *
      * @param array<\Generated\Shared\Transfer\UsedModuleTransfer> $usedModules
-     * @param string $packageName
-     * @param string $organisation
-     * @param string $moduleName
-     *
-     * @return \Generated\Shared\Transfer\UsedModuleTransfer
      */
     protected function setrieveUsedModule(array &$usedModules, string $packageName, string $organisation, string $moduleName): UsedModuleTransfer
     {

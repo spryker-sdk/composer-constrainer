@@ -30,19 +30,12 @@ class UsedForeignModuleFinder implements FinderInterface
      */
     protected $config;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     * @param \SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerJson\ComposerJsonReaderInterface $composerJsonReader
-     */
     public function __construct(ComposerConstrainerConfig $config, ComposerJsonReaderInterface $composerJsonReader)
     {
         $this->config = $config;
         $this->composerJsonReader = $composerJsonReader;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     public function find(): UsedModuleCollectionTransfer
     {
         $usedModuleCollectionTransfer = new UsedModuleCollectionTransfer();
@@ -74,9 +67,6 @@ class UsedForeignModuleFinder implements FinderInterface
         return $finder;
     }
 
-    /**
-     * @return \Closure
-     */
     protected function getFileFilter(): Closure
     {
         return function (SplFileInfo $fileInfo) {
@@ -89,12 +79,6 @@ class UsedForeignModuleFinder implements FinderInterface
         };
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UsedModuleCollectionTransfer $usedModuleCollectionTransfer
-     * @param \Symfony\Component\Finder\SplFileInfo $splFileInfo
-     *
-     * @return \Generated\Shared\Transfer\UsedModuleCollectionTransfer
-     */
     protected function addUsedForeignModules(
         UsedModuleCollectionTransfer $usedModuleCollectionTransfer,
         SplFileInfo $splFileInfo
@@ -113,11 +97,6 @@ class UsedForeignModuleFinder implements FinderInterface
         return $usedModuleCollectionTransfer;
     }
 
-    /**
-     * @param string $className
-     *
-     * @return bool
-     */
     protected function isExcludedClass(string $className): bool
     {
         $namespaces = array_merge(
@@ -132,10 +111,6 @@ class UsedForeignModuleFinder implements FinderInterface
 
     /**
      * @phpstan-param class-string $className
-     *
-     * @param string $className
-     *
-     * @return \Generated\Shared\Transfer\UsedModuleTransfer|null
      */
     protected function getUsedModuleByClassName(string $className): ?UsedModuleTransfer
     {
@@ -152,11 +127,6 @@ class UsedForeignModuleFinder implements FinderInterface
         return $usedModuleTransfer;
     }
 
-    /**
-     * @param string $classFilename
-     *
-     * @return array
-     */
     protected function getComposerJsonDataByClassFilename(string $classFilename): array
     {
         $pattern = sprintf('/(%s)([^\/]+\/+){2}/', str_replace('/', '\/', $this->config->getVendorDirectory()));
@@ -169,10 +139,6 @@ class UsedForeignModuleFinder implements FinderInterface
 
     /**
      * @phpstan-param class-string $className
-     *
-     * @param string $className
-     *
-     * @return bool
      */
     protected function isVendorClass(string $className): bool
     {
@@ -185,11 +151,7 @@ class UsedForeignModuleFinder implements FinderInterface
     /**
      * @phpstan-param class-string $className
      *
-     * @param string $className
-     *
      * @throws \RuntimeException
-     *
-     * @return string
      */
     protected function getClassFileNameByClassName(string $className): string
     {
@@ -203,8 +165,6 @@ class UsedForeignModuleFinder implements FinderInterface
 
     /**
      * @phpstan-return array<class-string>
-     *
-     * @param string $fileContent
      *
      * @return array<string>
      */

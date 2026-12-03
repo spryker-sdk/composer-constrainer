@@ -9,9 +9,6 @@ namespace SprykerSdk\Zed\ComposerConstrainer\Business\Composer\ComposerLock;
 
 interface ComposerLockReaderInterface
 {
-    /**
-     * @return array
-     */
     public function read(): array;
 
     /**

@@ -18,9 +18,6 @@ class ComposerLockReader implements ComposerLockReaderInterface
      */
     protected $config;
 
-    /**
-     * @param \SprykerSdk\Zed\ComposerConstrainer\ComposerConstrainerConfig $config
-     */
     public function __construct(ComposerConstrainerConfig $config)
     {
         $this->config = $config;
@@ -28,8 +25,6 @@ class ComposerLockReader implements ComposerLockReaderInterface
 
     /**
      * @throws \RuntimeException
-     *
-     * @return array
      */
     public function read(): array
     {
@@ -82,13 +77,6 @@ class ComposerLockReader implements ComposerLockReaderInterface
         return $composerConstraints;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ComposerConstraintTransfer $composerConstraintTransfer
-     * @param array $packageDefinedConstraints
-     * @param bool $isDev
-     *
-     * @return void
-     */
     protected function addDefinedConstraints(ComposerConstraintTransfer $composerConstraintTransfer, array $packageDefinedConstraints, bool $isDev): void
     {
         foreach ($packageDefinedConstraints as $name => $version) {
